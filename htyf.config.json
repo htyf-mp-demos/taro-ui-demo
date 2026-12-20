@@ -3,5 +3,6 @@
   "name": "taro_ui",
   "description": "htyf",
   "appid": "htyf565635841f9879d4",
-  "assetsHost": "https://raw.githubusercontent.com/htyf-mp-demos/demo/main/v2/plugin_taro_ui/latest"
+  "assetsHost": "https://raw.githubusercontent.com/htyf-mp-demos/demo/main/v2/plugin_taro_ui/latest",
+  "platformZip": true
 }
