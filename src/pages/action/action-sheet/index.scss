@@ -1,0 +1,6 @@
+@use '../../../../packages/taro-ui/rn/style/variables/default' as *;
+
+.danger {
+  color: $color-error;
+  text-align: center;
+}

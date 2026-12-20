@@ -1,0 +1,110 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/active";
+@use "../mixins/libs/hairline";
+
+$component: '.at-checkbox';
+
+#{$component} {
+  position: relative;
+  background-color: default.$color-bg;
+  @include hairline.hairline-top-relative();
+  @include hairline.hairline-bottom-relative();
+
+  /* elements */
+  &__option-wrap {
+    padding: default.$spacing-v-lg default.$spacing-h-xl default.$spacing-v-lg 0;
+  }
+
+  &__option-cnt {
+    display: flex;
+    flex-direction: row;
+
+    &--disabled {
+      opacity: default.$opacity-disabled;
+    }
+  }
+
+  &__title {
+    //  display: inline-flex;
+    color: default.$at-checkbox-title-color;
+    font-size: default.$at-checkbox-title-font-size;
+    line-height: default.$line-height-zh * default.$at-checkbox-title-font-size;
+    text-align: left;
+  }
+
+  &__icon-cnt {
+    //  display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    margin-right: default.$spacing-h-lg;
+    width: default.$at-checkbox-circle-size;
+    min-width: default.$at-checkbox-circle-size;
+    height: default.$at-checkbox-circle-size;
+    color: transparent;
+    font-size: default.$at-checkbox-icon-size;
+    line-height: default.$at-checkbox-icon-size;
+    border: 2px solid rgba($color: default.$at-checkbox-icon-color, $alpha: 0.2);
+    border-radius: math.div(default.$at-checkbox-circle-size, 2);
+    background-color: default.$color-bg;
+    // box-sizing: border-box;
+    //  transition:: all 0.2s;
+    &--check {
+      background-color: default.$color-brand;
+      font-size: default.$at-checkbox-icon-size;
+    }
+  }
+
+  &__desc {
+    //  display: block;
+    padding-left: default.$at-checkbox-circle-size + default.$spacing-h-lg;
+    color: default.$at-checkbox-desc-color;
+    font-size: default.$at-checkbox-desc-font-size;
+    text-align: left;
+    line-height: default.$line-height-zh * default.$at-checkbox-desc-font-size;
+    letter-spacing: 0;
+
+    &--disabled {
+      opacity: default.$opacity-disabled;
+    }
+  }
+
+  &__option {
+    padding-left: default.$spacing-h-xl;
+    @include active.active;
+
+    &--disabled {
+      // #{$component}__option-cnt,
+      // #{$component}__desc {
+      //   opacity: $opacity-disabled;
+      // }
+
+      // &:active {
+      //   background-color: $color-bg;
+      // }
+    }
+
+    &--selected {
+      // #{$component}__icon-cnt {
+      //   color: $at-checkbox-icon-color-checked;
+      //   border: none;
+      //   background-color: $at-checkbox-icon-color;
+      // }
+    }
+  }
+  // &__option + &__option {
+  //   #{$component}__option-wrap {
+  //     @include hairline-top();
+  //   }
+  // }
+}
+
+#{$component}__option-wrap {
+  @include hairline.hairline-top();
+
+  &--without-border {
+    border-top-width: 0;
+  }
+}

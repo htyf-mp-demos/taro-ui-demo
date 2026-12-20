@@ -1,0 +1,57 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+$at-badge-border-radius: default.$at-badge-font-size * 0.7;
+$at-badge-box-shadow: 0 4px 8px 0
+  rgba(
+    $color: default.$at-badge-bg-color,
+    $alpha: 0.2
+  );
+
+.at-badge {
+  position: relative;
+  /*  #ifdef  rn  */
+  // 行内样式自己的宽度，不撑满一行
+  align-self: flex-start;
+  /*  #endif  */
+  /*  #ifndef  rn  */
+  //  display: inline-block;
+  //  vertical-align: middle;
+  /*  #endif  */
+  width: 100%;
+
+  /* elements */
+  &__dot {
+    position: absolute;
+    right: -16px;
+    top: -6px;
+    width: default.$at-badge-dot-size;
+    height: default.$at-badge-dot-size;
+    border-radius: math.div(default.$at-badge-dot-size, 2);
+    overflow: hidden;
+    background: default.$at-badge-bg;
+    /*  #ifndef  rn  */
+    //  box-shadow: $at-badge-box-shadow;
+    /*  #endif  */
+  }
+
+  &__num {
+    position: absolute;
+    top: -$at-badge-border-radius;
+    right: -16PX;
+    padding: 0 default.$spacing-h-sm;
+    color: default.$at-badge-color;
+    font-size: default.$at-badge-font-size;
+    border-radius: $at-badge-border-radius $at-badge-border-radius
+      $at-badge-border-radius 0;
+    background: default.$at-badge-bg;
+    line-height: default.$at-badge-font-size * 1.4;
+    /*  #ifndef  rn  */
+    //  box-shadow: $at-badge-box-shadow;
+    //  transform: translate(50%, 0);
+    /*  #endif  */
+    overflow: hidden;
+    z-index: 1;
+  }
+}

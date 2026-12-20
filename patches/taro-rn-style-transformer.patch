@@ -1,0 +1,76 @@
+diff --git a/dist/transforms/sass.js b/dist/transforms/sass.js
+--- a/dist/transforms/sass.js
++++ b/dist/transforms/sass.js
+@@ -93,6 +93,29 @@
+ }
+ // @ts-ignore
+ function renderToCSS(src, filename, options, transformOptions) {
++    if (sassImplementation.compileStringAsync) {
++        const { pathToFileURL, fileURLToPath } = require('node:url');
++        const entry = path.resolve(filename);
++        const { alias, importer, includePaths = [], ...settings } = options;
++        return sassImplementation.compileStringAsync(src, {
++            ...settings,
++            url: pathToFileURL(entry),
++            syntax: entry.endsWith('.sass') ? 'indented' : 'scss',
++            loadPaths: settings.loadPaths || includePaths,
++            importers: [...(settings.importers || []), {
++                findFileUrl(url, { containingUrl }) {
++                    const prev = containingUrl?.protocol === 'file:' ? fileURLToPath(containingUrl) : entry;
++                    if (typeof importer === 'function') url = importer([url, prev])?.file || url;
++                    try {
++                        return pathToFileURL((0, utils_1.resolveStyle)(url, {
++                            basedir: path.dirname(prev), defaultExt: path.extname(prev),
++                            alias, platform: transformOptions.platform
++                        }));
++                    } catch { return null; }
++                }
++            }]
++        }).then(result => ({ css: Buffer.from(result.css), map: JSON.stringify(result.sourceMap) }));
++    }
+     const defaultOpts = {
+         // @ts-ignore
+         importer: function (...params) {
+diff --git a/dist/transforms/postcss.js b/dist/transforms/postcss.js
+--- a/dist/transforms/postcss.js
++++ b/dist/transforms/postcss.js
+@@ -47,7 +47,7 @@
+ const postcss_import_1 = __importDefault(require("postcss-import"));
+ // @ts-ignore
+ const postcss_pxtransform_1 = __importDefault(require("postcss-pxtransform"));
+-const stylelint_1 = __importDefault(require("stylelint"));
++
+ const rn_stylelint_json_1 = __importDefault(require("../config/rn-stylelint.json"));
+ const utils_1 = require("../utils");
+ const reporterSkip_1 = __importDefault(require("../utils/reporterSkip"));
+@@ -61,7 +61,7 @@
+     enable: true,
+     config: {}
+ };
+-function makePostcssPlugins({ 
++async function makePostcssPlugins({ 
+ // @ts-ignore
+ filename, 
+ // @ts-ignore
+@@ -107,6 +107,7 @@
+     const skipRows = additionalData ? additionalData.split('\n').length : 0;
+     if (((_a = postcssConfig.stylelint) === null || _a === void 0 ? void 0 : _a.enable) !== false) {
+         // @ts-ignore
++        const stylelint_1 = await import('stylelint');
+         plugins.push((0, stylelint_1.default)((0, helper_1.recursiveMerge)({}, rn_stylelint_json_1.default, (_b = postcssConfig.stylelint) === null || _b === void 0 ? void 0 : _b.config)));
+     }
+     plugins.push(
+diff --git a/dist/transforms/index.js b/dist/transforms/index.js
+--- a/dist/transforms/index.js
++++ b/dist/transforms/index.js
+@@ -171,8 +171,8 @@
+      * @param param0 PostcssParam
+      * @returns {Promise | any}
+      */
+-    postCSS({ css, map, filename, postcssConfig, transformOptions, additionalData }) {
+-        const plugins = (0, postcss_1.makePostcssPlugins)({
++    async postCSS({ css, map, filename, postcssConfig, transformOptions, additionalData }) {
++        const plugins = await (0, postcss_1.makePostcssPlugins)({
+             filename,
+             postcssConfig,
+             transformOptions,

@@ -1,0 +1,74 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+$at-tag-border-size: 1PX;
+
+.at-tag {
+  padding: 0 default.$spacing-h-xl;
+  height: default.$at-tag-height;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: center;
+  text-align: center;
+  border: $at-tag-border-size solid default.$at-tag-border-color;
+  border-radius: default.$border-radius-md;
+  background-color: default.$at-tag-bg-color;
+
+  &--text {
+    color: default.$at-tag-color;
+    font-size: default.$at-tag-font-size;
+  }
+
+  /* modifiers */
+  &--primary {
+    color: default.$at-tag-color-primary;
+    border-color: default.$at-tag-border-color-primary;
+    background-color: default.$at-tag-bg-color-primary;
+
+    &--text {
+      color: default.$at-tag-color-primary;
+    }
+  }
+
+  &--active {
+    border-color: default.$at-tag-border-color-active;
+    background-color: default.$at-tag-bg-color-active;
+
+    &--text {
+      color: default.$at-tag-color-active;
+    }
+
+    &-primary {
+      border-color: default.$at-tag-border-color-active;
+      background-color: default.$at-tag-bg-color-primary-active;
+
+      &--text {
+        color: default.$at-tag-color-primary-active;
+      }
+    }
+  }
+
+  &--disabled {
+    opacity: default.$opacity-disabled;
+  }
+
+  &--circle {
+    border-radius: math.div(default.$at-tag-height, 2);
+    overflow: hidden;
+  }
+
+  &--small {
+    padding: 0 default.$spacing-h-md;
+    height: default.$at-tag-height-sm;
+
+    &--text {
+      font-size: default.$at-tag-font-size-sm;
+    }
+
+    &-circle {
+      border-radius: math.div(default.$at-tag-height-sm, 2);
+    }
+  }
+}

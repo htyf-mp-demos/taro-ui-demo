@@ -1,0 +1,108 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/active";
+@use "../mixins/libs/flex";
+@use "../mixins/libs/hairline";
+
+$at-list-item-horizontal-padding: 24px;
+
+@mixin squareImg($size: 56px) {
+  width: $size;
+  height: $size;
+
+  &__info {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.at-list {
+  // flex: 1;
+  width: 100%;
+  background-color: default.$color-bg;
+
+  &--no-border {
+    @include hairline.hairline-top-bottom($width: 0);
+  }
+
+  &__item {
+    padding: default.$spacing-v-lg default.$spacing-h-lg;
+    position: relative;
+    color: default.$at-list-text-color;
+    font-size: default.$font-size-lg;
+    line-height: default.$line-height-zh * default.$font-size-lg;
+    @include active.active;
+    @include hairline.hairline-bottom-relative($left: default.$spacing-h-lg);
+
+    &--no-border {
+      @include hairline.hairline-bottom-relative($width: 0);
+    }
+
+    &-container {
+      @include flex.display-flex;
+      @include flex.align-items(center);
+
+      &--disabled {
+        opacity: default.$opacity-disabled;
+      }
+    }
+
+    &--thumb {
+      margin-right: $at-list-item-horizontal-padding;
+
+      &__info {
+        width: default.$at-list-thumb-size;
+        height: default.$at-list-thumb-size;
+      }
+    }
+
+    &-content {
+      @include flex.flex(1);
+
+      overflow: hidden;
+      margin-right: 40px;
+
+      &__info {
+        &-title {
+          color: default.$at-list-text-color;
+          font-size: default.$float-layout-title-font-size;
+        }
+
+        &-note {
+          color: default.$at-list-content-color;
+          font-size: default.$font-size-base;
+          flex: 1;
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+}
+
+.item-extra {
+  max-width: default.$at-list-extra-width;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+
+  &__info {
+    max-width: 100%;
+    color: default.$at-list-extra-color;
+    padding-right: 30px;
+    font-size: default.$font-size-lg;
+  }
+
+  &__icon {
+    margin-right: -12px;
+
+    &-arrow {
+      color: default.$at-list-arrow-color;
+      font-size: 48px;
+    }
+  }
+}
+
+.item-icon {
+  margin-right: $at-list-item-horizontal-padding;
+}

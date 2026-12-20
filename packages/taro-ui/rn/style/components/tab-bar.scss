@@ -1,0 +1,75 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/hairline";
+
+$at-tab-bar-min-height: 50px;
+$at-tab-bar-title-max-width: 200px;
+
+.at-tab-bar {
+  display: flex;
+  flex-direction: row;
+  padding: default.$spacing-v-sm 0 default.$spacing-v-xs;
+  width: 100%;
+  min-height: $at-tab-bar-min-height;
+  justify-content: center;
+  align-items: flex-start;
+  // box-sizing: border-box;
+  background-color: default.$at-tab-bar-bg-color;
+  @include hairline.hairline-top(default.$color-border-light, solid, 0.5);
+
+  /* elements */
+  &__item {
+    flex: 1;
+    padding: default.$spacing-v-sm default.$spacing-v-sm;
+    color: default.$at-tab-bar-color;
+    font-size: 0;
+    align-items: center;
+    // transition: all 0.2s;
+
+    &--active {
+      color: default.$at-tab-bar-color-active;
+    }
+  }
+
+  &__icon {
+    font-size: default.$at-tab-bar-icon-font-size;
+    // line-height: 1;
+  }
+
+  &__inner-img {
+    width: default.$at-tab-bar-icon-image-size;
+    height: default.$at-tab-bar-icon-image-size;
+
+    &--inactive {
+      display: none;
+    }
+  }
+
+  &__title {
+    display: flex;
+    padding: default.$spacing-v-xs 0;
+    max-width: $at-tab-bar-title-max-width;
+    font-size: default.$at-tab-bar-font-size;
+    // line-height: $line-height-base;
+    // white-space: nowrap;
+    overflow: hidden;
+    // text-overflow: ellipsis;
+  }
+
+  /* modifiers */
+  &--fixed {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    // padding-bottom: constant(safe-area-inset-bottom);
+    // padding-bottom: env(safe-area-inset-bottom);
+    z-index: default.$zindex-nav;
+  }
+
+  &--ipx {
+    &.at-tab-bar--fixed {
+      padding-bottom: 68px;
+    }
+  }
+}

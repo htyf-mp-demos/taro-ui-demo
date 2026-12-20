@@ -1,0 +1,62 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/hairline";
+@use "checkbox";
+
+checkbox.$component: '.at-switch';
+
+#{checkbox.$component} {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background-color: default.$color-bg;
+  margin-left: default.$spacing-h-xl;
+  padding: default.$spacing-v-lg default.$spacing-h-xl default.$spacing-v-lg 0;
+  margin-bottom: 1PX;
+
+  @include hairline.hairline-bottom();
+
+  // /* elements */
+  // &__title {
+  //   flex: 6;
+  //   color: $at-switch-title-color;
+  //   font-size: $at-switch-title-size;
+  // }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    position: relative;
+    background-color: default.$color-bg;
+  }
+
+  &__switch {
+    display: flex;
+
+    &--disabled {
+      opacity: default.$opacity-disabled;
+    }
+  }
+
+  &__mask {
+    position: absolute;
+    display: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: default.$zindex-form;
+    &--disabled {
+      display: flex;
+    }
+  }
+
+  &--without-border {
+    border-bottom-width: 0;
+    // &::after {
+    //   border: none;
+    // }
+  }
+}

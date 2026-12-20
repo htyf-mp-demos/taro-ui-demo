@@ -1,0 +1,32 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/absolute-center";
+@use "../mixins/libs/flex";
+
+.at-activity-indicator {
+  @include flex.display-flex();
+  opacity: 0;
+
+  /* elements */
+  &__body {
+    @include flex.flex(0, 0, auto);
+  }
+
+  &__content {
+    @include flex.flex(0, 0, auto);
+    @include flex.align-self(center);
+
+    margin-left: default.$spacing-h-lg;
+    color: default.$at-activity-indicator-font-color;
+    font-size: default.$at-activity-indicator-font-size;
+  }
+
+  /* modifiers */
+  &--center {
+    @include absolute-center.absolute-center;
+  }
+
+  &--isopened {
+    opacity: 1;
+  }
+}

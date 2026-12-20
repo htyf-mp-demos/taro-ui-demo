@@ -1,0 +1,90 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/border";
+@use "../mixins/libs/flex";
+
+.at-card {
+  @include border.border-thin($color: default.$color-border-light, $width: 1PX);
+  flex: 1;
+  margin: 0 default.$spacing-h-lg;
+  border-radius: default.$border-radius-lg;
+  background-color: default.$color-bg;
+
+  /* elements */
+  &__header {
+    @include flex.display-flex;
+    @include flex.align-items(center);
+    @include border.border-thin-bottom($width: 1PX);
+
+    padding: default.$spacing-v-md default.$spacing-h-lg;
+    position: relative;
+
+    &-title,
+    &-extra {
+      // @include line;
+
+      // line-height: $line-height-zh;
+    }
+
+    &-thumb {
+      @include flex.flex(0, 0, default.$at-card-thumb-size);
+
+      height: default.$at-card-thumb-size;
+      //  display: block;
+      line-height: 0;
+      margin-right: default.$spacing-h-md;
+
+      &-info {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    &-icon {
+      margin-right: default.$spacing-h-md;
+      font-size: default.$at-card-icon-size;
+    }
+
+    &-title {
+      @include flex.flex(auto);
+
+      //  display: block;
+      color: default.$at-card-title-color;
+      font-size: default.$font-size-lg;
+      line-height: default.$line-height-zh * default.$font-size-lg;
+    }
+
+    &-extra {
+      @include flex.flex(0, 0, auto);
+
+      max-width: 200px;
+      margin-left: default.$spacing-h-lg;
+      color: default.$at-card-extra-color;
+      font-size: default.$font-size-base;
+      line-height: default.$line-height-zh * default.$font-size-base;
+    }
+  }
+
+  &__content {
+    padding: default.$spacing-v-lg default.$spacing-h-lg;
+
+    &-info {
+      color: default.$at-card-info-color;
+      font-size: default.$font-size-base;
+    }
+
+    &-note {
+      margin-top: default.$spacing-v-md;
+      color: default.$at-card-note-color;
+      font-size: default.$font-size-sm;
+    }
+  }
+
+  /* modifiers */
+  &--full {
+    margin: 0;
+    border-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+  }
+}

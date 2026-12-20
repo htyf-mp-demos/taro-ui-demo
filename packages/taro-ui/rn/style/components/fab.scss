@@ -1,0 +1,35 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-fab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  width: default.$at-fab-size;
+  height: default.$at-fab-size;
+  color: default.$color-white;
+  font-size: default.$font-size-base;
+  text-align: center;
+  border-radius: math.div(default.$at-fab-size, 2);
+  background: default.$at-fab-bg-color;
+  // box-shadow: $at-fab-box-shadow;
+
+  // &:active {
+  //   background: $at-fab-bg-color-active;
+  // }
+
+  /* elements */
+  &__icon {
+    width: default.$at-fab-icon-size;
+    height: default.$at-fab-icon-size;
+    font-size: default.$at-fab-icon-size;
+  }
+
+  /* modifiers */
+  &--small {
+    width: default.$at-fab-size-sm;
+    height: default.$at-fab-size-sm;
+  }
+}

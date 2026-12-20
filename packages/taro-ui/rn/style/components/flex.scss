@@ -1,0 +1,160 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/flex";
+
+.at-row {
+  @include flex.display-flex();
+
+  width: 100%;
+
+  &__direction {
+    &--row {
+      flex-direction: row;
+    }
+
+    &--column {
+      flex-direction: column;
+    }
+
+    &--row-reverse {
+      flex-direction: row-reverse;
+    }
+
+    &--column-reverse {
+      flex-direction: column-reverse;
+    }
+  }
+
+  &__align {
+    &--start {
+      @include flex.align-items(flex-start);
+    }
+
+    &--end {
+      @include flex.align-items(flex-end);
+    }
+
+    &--center {
+      @include flex.align-items(center);
+    }
+
+    &--stretch {
+      @include flex.align-items(stretch);
+    }
+
+    &--baseline {
+      @include flex.align-items(baseline);
+    }
+  }
+
+  &__justify {
+    &--start {
+      @include flex.justify-content(flex-start);
+    }
+
+    &--end {
+      @include flex.justify-content(flex-end);
+    }
+
+    &--center {
+      @include flex.justify-content(center);
+    }
+
+    &--between {
+      @include flex.justify-content(space-between);
+    }
+
+    &--around {
+      @include flex.justify-content(space-around);
+    }
+  }
+
+  &__align-content {
+    &--start {
+      @include flex.align-content(flex-start);
+    }
+
+    &--end {
+      @include flex.align-content(flex-end);
+    }
+
+    &--center {
+      @include flex.align-content(center);
+    }
+
+    &--between {
+      @include flex.align-content(space-between);
+    }
+
+    &--around {
+      @include flex.align-content(space-around);
+    }
+
+    &--stretch {
+      @include flex.align-content(stretch);
+    }
+  }
+
+  &--no-wrap {
+    @include flex.flex-wrap(nowrap);
+  }
+
+  &--wrap {
+    @include flex.flex-wrap(wrap);
+  }
+
+  &--wrap-reverse {
+    @include flex.flex-wrap(wrap-reverse);
+  }
+}
+
+.at-col {
+  @include flex.flex(1);
+
+  width: 100%;
+
+  /*  #ifndef  rn  */
+  //  display: block;
+  //  white-space: nowrap;
+  // box-sizing: border-box;
+  /*  #endif  */
+  @for $col from 1 through 12 {
+    $width: math.div($col, 12) * 100%;
+
+    &-#{$col} {
+      // @include flex(0, 0, $width);
+      flex-basis: $width;
+      max-width: $width;
+    }
+
+    &__offset-#{$col} {
+      margin-left: $width;
+    }
+  }
+
+  &__align {
+    &--top {
+      @include flex.align-self(flex-start);
+    }
+
+    &--bottom {
+      @include flex.align-self(flex-end);
+    }
+
+    &--center {
+      @include flex.align-self(center);
+    }
+  }
+  /*  #ifndef  rn  */
+  // &--auto {
+  //   max-width: initial;
+  //   //  word-break: keep-all;
+  // }
+
+  // &--wrap {
+  //   //  white-space: normal;
+  //   word-wrap: break-word;
+  // }
+  /*  #endif  */
+}

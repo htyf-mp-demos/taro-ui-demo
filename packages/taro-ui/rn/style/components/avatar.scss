@@ -1,0 +1,43 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-avatar {
+  width: default.$at-avatar-size-md;
+  height: default.$at-avatar-size-md;
+  color: default.$at-avatar-color;
+  font-size: math.div(default.$at-avatar-size-md, 2.5);
+  line-height: default.$at-avatar-size-md;
+  text-align: center;
+  border-radius: default.$border-radius-md;
+  background: default.$at-avatar-bg-color;
+  /*  #ifndef  rn  */
+  //  box-shadow: 0 0 50px 0 rgba(0, 0, 0, 0.05);
+  /*  #endif  */
+  overflow: hidden;
+
+  /* elements */
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* modifiers */
+  &--large {
+    width: default.$at-avatar-size-lg;
+    height: default.$at-avatar-size-lg;
+    font-size: math.div(default.$at-avatar-size-lg, 2.5);
+    line-height: default.$at-avatar-size-lg;
+  }
+
+  &--small {
+    width: default.$at-avatar-size-sm;
+    height: default.$at-avatar-size-sm;
+    font-size: math.div(default.$at-avatar-size-sm, 2.5);
+    line-height: default.$at-avatar-size-sm;
+  }
+
+  &--circle {
+    overflow: hidden;
+  }
+}

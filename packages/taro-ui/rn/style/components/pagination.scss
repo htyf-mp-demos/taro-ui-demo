@@ -1,0 +1,43 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-pagination {
+  position: relative;
+  // width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-grow: 1;
+  margin: 0 default.$at-pagination-margin;
+
+  &__btn-prev,
+  &__btn-next {
+    font-size: 0;
+
+    // .at-icon {
+    //   color: $at-pagination-icon-color;
+    //   font-size: $at-pagination-icon-font-size;
+    // }
+  }
+
+  &__at-icon {
+    color: default.$at-pagination-icon-color;
+    font-size: default.$at-pagination-icon-font-size;
+  }
+
+  &__number {
+    color: default.$at-pagination-num-color;
+    font-size: default.$at-pagination-num-font-size;
+    text-align: center;
+    overflow: hidden;
+
+    &-current {
+      color: default.$at-pagination-current-num-color;
+    }
+
+    &-wrap {
+      line-height: default.$at-button-height-sm;
+    }
+  }
+}

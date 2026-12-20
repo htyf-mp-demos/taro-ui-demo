@@ -1,0 +1,87 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-timeline-item {
+  position: relative;
+  padding: 0 0 default.$spacing-v-sm;
+
+  /* elements */
+  &__content {
+    margin-left: default.$at-timeline-offset-left;
+    min-height: 56px;
+    color: default.$at-timeline-title-color;
+    font-size: default.$at-timeline-title-font-size;
+    text-align: left;
+
+    &--sub {
+      color: default.$at-timeline-desc-color;
+      font-size: default.$at-timeline-desc-font-size;
+      line-height: default.$line-height-zh * default.$at-timeline-desc-font-size;
+    }
+
+    &-item {
+      color: default.$at-timeline-title-color;
+      font-size: default.$at-timeline-title-font-size;
+      line-height: default.$line-height-zh * default.$at-timeline-title-font-size;
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: default.$at-timeline-dot-size;
+    height: default.$at-timeline-dot-size;
+    font-size: 0;
+    text-align: center;
+    border-radius: math.div(default.$at-timeline-dot-size, 2);
+    background: default.$at-timeline-dot-color;
+    z-index: 1;
+    border: 1PX solid transparent;
+    border-color: default.$at-timeline-dot-border-color;
+
+    &--green {
+      border-color: default.$color-success;
+    }
+
+    &--red {
+      border-color: default.$color-error;
+    }
+
+    &--yellow {
+      border-color: default.$color-warning;
+    }
+
+    &--has-icon {
+      border-color: transparent;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: default.$at-timeline-dot-size;
+    height: default.$at-timeline-dot-size;
+    text-align: center;
+    border-radius: math.div(default.$at-timeline-dot-size, 2);
+    background: default.$at-timeline-dot-color;
+    z-index: 1;
+  }
+
+  &__at-icon {
+    font-size: default.$at-timeline-dot-size;
+    color: default.$at-timeline-dot-border-color;
+  }
+
+  &__tail {
+    position: absolute;
+    top: math.div(default.$at-timeline-dot-size, 2);
+    bottom: -1 * math.div(default.$at-timeline-dot-size, 2);
+    left: math.div(default.$at-timeline-dot-size, 2) - 2px;
+    border-left-color: default.$at-timeline-line-color;
+    border-left-width: 1PX;
+    border-style: solid;
+  }
+}

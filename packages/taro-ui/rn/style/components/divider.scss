@@ -1,0 +1,33 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: default.$at-divider-height;
+  font-size: default.$font-size-base;
+  text-align: center;
+
+  /* elements */
+  &__content {
+    position: relative;
+    padding: 0 default.$spacing-h-lg;
+    color: default.$at-divider-content-color;
+    font-size: default.$at-divider-font-size;
+    background: default.$color-bg;
+    z-index: default.$zindex-divider + 1;
+  }
+
+  &__line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1PX;
+    background-color: default.$at-divider-line-color;
+    z-index: default.$zindex-divider;
+  }
+}

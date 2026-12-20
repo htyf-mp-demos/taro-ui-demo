@@ -1,0 +1,57 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-message {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: default.$spacing-v-sm default.$spacing-h-sm;
+  color: default.$at-message-color;
+  font-size: default.$at-message-font-size;
+  text-align: center;
+  line-height: default.$line-height-zh * default.$at-message-font-size;
+  background: default.$at-message-bg-color;
+
+  &--content {
+    color: default.$at-message-color;
+    font-size: default.$at-message-font-size;
+    text-align: center;
+    line-height: default.$line-height-zh * default.$at-message-font-size;
+    background: transparent;
+  }
+  // animation: ease both;
+  // transform: translate3d(0, -100%, 0);
+  // transition: all 300ms $ease-in-sine;
+  // opacity: 0;
+  z-index: default.$zindex-message;
+  // box-sizing: border-box;
+
+  /* modifiers */
+  &--success {
+    background: default.$color-success;
+  }
+
+  &--error {
+    background: default.$color-error;
+  }
+
+  &--warning {
+    background: default.$color-warning;
+  }
+
+  &--info {
+    background: default.$color-info;
+  }
+
+  &--show {
+    opacity: 1;
+    // transform: translate3d(0, 0, 0);
+  }
+
+  &--hidden {
+    opacity: 0;
+    // transform: translate3d(0, -100%, 0);
+  }
+}

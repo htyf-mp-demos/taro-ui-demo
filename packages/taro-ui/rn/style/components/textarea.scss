@@ -1,0 +1,60 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/border";
+@use "../mixins/libs/placeholder";
+@use "checkbox";
+
+checkbox.$component: '.at-textarea';
+$at-textarea-input-height: default.$at-textarea-font-size * 4;
+$at-textarea-bg-color: default.$color-bg;
+
+#{checkbox.$component} {
+  padding: default.$spacing-v-md;
+  width: 100%;
+  font-size: default.$at-textarea-font-size;
+  line-height: default.$line-height-zh * default.$at-textarea-font-size;
+  border-radius: default.$border-radius-md;
+  background-color: $at-textarea-bg-color;
+  // box-sizing: border-box;
+  @include border.border-thin($width: 1PX);
+
+  &__textarea {
+    width: 100%;
+    height: $at-textarea-input-height;
+    font-size: default.$at-textarea-font-size;
+    // outline: none;
+    // resize: none;
+    // -webkit-appearance: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    @include placeholder.placeholder;
+  }
+
+  &__counter {
+    padding-top: default.$spacing-v-sm;
+    width: 100%;
+    color: default.$at-textarea-tips-color;
+    font-size: default.$at-textarea-tips-size;
+    text-align: right;
+    line-height: default.$line-height-base * default.$at-textarea-tips-size;
+
+    &--error {
+      color: default.$color-error;
+    }
+  }
+
+  // &--WEB,
+  // &--WEAPP {
+  //   #{$component}__textarea {
+  //     line-height: $line-height-base;
+  //   }
+  // }
+
+  // &--error {
+  //   #{$component}__counter {
+  //     color: $color-error;
+  //   }
+  // }
+}

@@ -1,0 +1,14 @@
+@use 'sass:math';
+
+/**
+ * Taro UI - Default variables
+ */
+
+/* Variables */
+@use 'variables/default.scss';
+
+/* Mixin */
+@use 'mixins/index.scss';
+
+/* Components */
+@use 'components/index.scss' as index2;

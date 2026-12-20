@@ -1,0 +1,82 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-countdown {
+  // display: inline-block;
+  display: flex;
+  flex-direction: row;
+  min-height: default.$at-countdown-font-size;
+
+  /* elements */
+  &__item {
+    // display: inline-flex;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &__time-box {
+    // display: inline-block;
+    min-width: default.$at-countdown-font-size;
+  }
+
+  &__time {
+    font: {
+      size: default.$at-countdown-font-size;
+      style: normal;
+      weight: 400;
+    }
+
+    color: default.$at-countdown-num-color;
+    text-align: center;
+  }
+
+  &__separator {
+    // display: inline-flex;
+    display: flex;
+    flex-direction: row;
+    padding: 0 default.$spacing-v-xs;
+    font-size: default.$font-size-base;
+    text-align: justify;
+    align-items: center;
+  }
+
+  /* modifiers */
+  &--card {
+    display: flex;
+    flex-direction: row;
+
+    &__time-box {
+      // display: inline-block;
+      min-width: default.$at-countdown-font-size;
+      position: relative;
+      padding: default.$spacing-v-xs 0;
+      border: 1PX solid default.$color-border-grey;
+      border-radius: default.$border-radius-md;
+      background-color: default.$at-countdown-card-num-bg-color;
+
+      &__crossbar {
+        position: absolute;
+        top: default.$spacing-v-xs;
+        left: 0;
+        width: 100%;
+        height: 55%;
+        border-bottom-width: 1PX;
+        border-bottom-color: default.$color-grey-3;
+        z-index: default.$zindex-divider;
+      }
+    }
+
+    &__time {
+      position: relative;
+      color: default.$at-countdown-card-num-color;
+      text-align: center;
+      z-index: default.$zindex-divider + 1;
+      font: {
+        size: default.$at-countdown-font-size;
+        style: normal;
+        weight: 400;
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+@use 'sass:math';
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+
+.at-button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: default.$at-button-height;
+  color: default.$color-text-base;
+  font-size: default.$font-size-lg;
+  line-height: default.$at-button-height - 2;
+  text-align: center;
+  border-radius: default.$border-radius-md;
+  border: 1PX solid default.$color-border-base;
+  margin: 0 default.$spacing-h-xl;
+  // &:active {
+  //   opacity: $opacity-active;
+  // }
+
+  /* elements */
+
+  &__icon {
+    margin: 2PX 20px 0 20px;
+  }
+
+  /* modifiers */
+  &--active {
+    opacity: default.$opacity-active;
+  }
+
+  &--disabled {
+    opacity: default.$opacity-disabled;
+  }
+
+  &--primary {
+    color: default.$color-text-base-inverse;
+    border: 1PX solid default.$at-button-border-color-primary;
+    background: default.$at-button-bg;
+  }
+
+  &--secondary {
+    border: 1PX solid default.$at-button-border-color-secondary;
+    background-color: default.$color-white;
+
+    &--text {
+      color: default.$at-button-color;
+      font-size: 36px;
+    }
+  }
+
+  &--circle {
+    border-radius: math.div(default.$at-button-height, 2);
+    overflow: hidden;
+  }
+
+  &--small {
+    align-self: flex-start;
+    margin: 0;
+    width: auto;
+    min-width: 100px;
+    max-width: 710px;
+    height: default.$at-button-height-sm;
+
+    &--text {
+      font-size: 26px;
+    }
+  }
+
+  &--full {
+    width: 100%;
+    margin: 0;
+    max-width: 100%;
+    border-radius: 0;
+  }
+}
+
+.at-button--circle {
+  border-radius: math.div(default.$at-button-height-sm, 2);
+}

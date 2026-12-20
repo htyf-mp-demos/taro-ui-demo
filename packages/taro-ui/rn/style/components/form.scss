@@ -1,0 +1,13 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/hairline";
+
+$at-form-bg-color: default.$color-bg;
+
+.at-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: $at-form-bg-color;
+  @include hairline.hairline-top-bottom();
+}

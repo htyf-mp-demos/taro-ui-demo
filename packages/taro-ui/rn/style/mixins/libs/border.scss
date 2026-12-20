@@ -1,0 +1,50 @@
+@use "../../variables/default";
+
+/**
+ * 默认主题下 $color-border-light
+ */
+
+@mixin border-thin(
+  $color: default.$color-border-light,
+  $style: solid,
+  $directions: top bottom right left,
+  $width: 1px
+) {
+  @each $value in $directions {
+    border-#{$value}-width: $width;
+    border-#{$value}-color: $color;
+  }
+  border-style: $style;
+}
+
+@mixin border-thin-top(
+  $color: default.$color-border-light,
+  $style: solid,
+  $width: 1px
+) {
+  @include border-thin($color, $style, top, $width);
+}
+
+@mixin border-thin-left(
+  $color: default.$color-border-light,
+  $style: solid,
+  $width: 1px
+) {
+  @include border-thin($color, $style, left, $width);
+}
+
+@mixin border-thin-right(
+  $color: default.$color-border-light,
+  $style: solid,
+  $width: 1px
+) {
+  @include border-thin($color, $style, right, $width);
+}
+
+@mixin border-thin-bottom(
+  $color: default.$color-border-light,
+  $style: solid,
+  $width: 1px
+) {
+  @include border-thin($color, $style, bottom, $width);
+}

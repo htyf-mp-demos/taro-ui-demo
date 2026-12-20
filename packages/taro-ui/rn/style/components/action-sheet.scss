@@ -1,0 +1,81 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/hairline";
+
+$at-action-sheet-duration: 300ms;
+
+.at-action-sheet {
+  // position: absolute;
+  // width: 100%;
+  // height: 100%;
+  // top: 0;
+  // left: 0;
+  // z-index: $zindex-action-sheet;
+  // visibility: hidden;
+  // transition: visibility $at-action-sheet-duration $timing-func;
+
+  /* elements */
+  // &__overlay {
+  //   @include overlay;
+
+  //   opacity: 0;
+  // transition: opacity $at-action-sheet-duration ease-in;
+  // }
+
+  &__container {
+    position: absolute;
+    // padding-bottom: constant(safe-area-inset-bottom);
+    // padding-bottom: env(safe-area-inset-bottom);
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    background-color: default.$color-white;
+    // transform: translate3d(0, 100%, 0);
+    // transition: transform $at-action-sheet-duration $timing-func;
+  }
+
+  &__header {
+    padding: default.$spacing-v-lg default.$spacing-h-lg;
+    color: default.$color-black-3;
+    font-size: default.$font-size-base;
+    text-align: center;
+    // line-height: $line-height-zh;
+    @include hairline.hairline-bottom();
+  }
+
+  &__footer {
+    padding: default.$spacing-v-lg default.$spacing-h-lg;
+    font-size: default.$font-size-xl;
+    border-top-width: 12px;
+    border-style: solid;
+    text-align: center;
+    border-top-color: rgba($color: default.$color-border-base, $alpha: 0.3);
+    // @include active();
+  }
+
+  &__body {
+    text-align: center;
+  }
+
+  &__item {
+    padding: default.$spacing-v-lg default.$spacing-h-lg;
+    font-size: default.$font-size-xl;
+    text-align: center;
+    // @include active();
+    // @include line(1);
+    @include hairline.hairline-bottom-relative();
+  }
+
+  /* modifiers */
+  &--active {
+    // visibility: visible;
+
+    // .at-action-sheet__overlay {
+    //   opacity: 1;
+    // }
+
+    // .at-action-sheet__container {
+    // transform: translate3d(0, 0, 0);
+    // }
+  }
+}

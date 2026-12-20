@@ -1,0 +1,48 @@
+@use '../variables/default.scss';
+@use '../mixins/index.scss';
+@use "../mixins/libs/border";
+
+$at-segmented-control-min-width: 120px;
+
+.at-segmented-control {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  width: 100%;
+  border-radius: default.$border-radius-md;
+  overflow: hidden;
+  @include border.border-thin($color: default.$at-segmented-control-color, $width: 1PX);
+
+  /* elements */
+  &__item {
+    flex: 1;
+    padding: default.$spacing-v-xs default.$spacing-h-sm;
+    min-width: $at-segmented-control-min-width;
+    color: default.$at-segmented-control-color;
+    font-size: default.$at-segmented-control-font-size;
+    background-color: default.$at-segmented-control-bg-color;
+    overflow: hidden;
+    text-align: center;
+
+    &--active {
+      color: default.$at-segmented-control-color-active;
+      background-color: default.$at-segmented-control-color;
+    }
+
+    &--plus {
+      @include border.border-thin-left(
+        $color: default.$at-segmented-control-color,
+        $width: 1PX
+      );
+    }
+  }
+
+  // &__item + &__item {
+  //   @include border-thin-left($color: $at-segmented-control-color, $width: 1PX);
+  // }
+
+  /* modifiers */
+  &--disabled {
+    opacity: default.$opacity-disabled;
+  }
+}
